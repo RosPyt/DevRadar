@@ -45,6 +45,7 @@ def initialize_database() -> None:
 
 def save_analysis(analysis: dict[str, Any]) -> int:
     """Save one analysis and return its database ID."""
+    initialize_database()
     with get_connection() as connection:
         cursor = connection.execute(
             """
@@ -71,6 +72,7 @@ def save_analysis(analysis: dict[str, Any]) -> int:
 
 def list_analyses(limit: int = 10) -> list[dict[str, Any]]:
     """Return the latest analyses, newest first."""
+    initialize_database()
     safe_limit = max(1, min(limit, 50))
     with get_connection() as connection:
         rows = connection.execute(
