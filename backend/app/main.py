@@ -1,4 +1,6 @@
 """DevRadar API application."""
+import re
+
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
@@ -27,14 +29,23 @@ class PortfolioAnalysis(BaseModel):
 
 @app.get("/health")
 async def health_check() -> dict[str, str]:
+    """Return a lightweight status response."""
     return {"status": "ok", "service": "DevRadar API"}
 
 
 @app.get("/api/analyze/{username}", response_model=PortfolioAnalysis)
 async def analyze_portfolio(username: str) -> PortfolioAnalysis:
+    """Analyze a public GitHub profile and its repositories."""
     clean_username = username.strip()
-    if not clean_username or len(clean_username) > 39:
-        raise HTTPException(status_code=422, detail="Enter a valid GitHub username.")
+    valid_username = re.fullmatch(
+        r"[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}",
+        clean_username,
+    )
+    if not valid_username:
+        raise HTTPException(
+            status_code=422,
+            detail="Enter a valid GitHub username (letters, numbers and single hyphens only).",
+        )
 
     try:
         profile, repositories = await fetch_profile_and_repositories(clean_username)
