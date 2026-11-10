@@ -1,5 +1,7 @@
 # DevRadar
 
+![Tests](https://github.com/Spyrakoz1908/DevRadar/actions/workflows/tests.yml/badge.svg)
+
 **An explainable GitHub portfolio analyzer built with Python and FastAPI.**
 
 DevRadar analyzes public GitHub profile metadata and turns it into practical, beginner-friendly recommendations. The goal is to help developers understand how to improve the presentation and discoverability of their projects.
@@ -12,7 +14,8 @@ DevRadar analyzes public GitHub profile metadata and turns it into practical, be
 - Calculates a transparent portfolio score using repository descriptions, licenses, and topics.
 - Returns actionable recommendations.
 - Exposes a small REST API with FastAPI.
-- Includes unit tests for the scoring logic.
+- Includes unit tests for scoring and API endpoint tests.
+- Runs the test suite automatically on pushes and pull requests with GitHub Actions (Python 3.10, 3.11 and 3.12).
 
 The score is a lightweight portfolio hygiene indicator. It is **not** a measure of a developer's skill or code quality.
 
@@ -119,7 +122,7 @@ The weights are intentionally visible and simple. Future versions may add README
 - [ ] Persistent analysis history with SQLite
 - [ ] Repository-level README and test detection
 - [ ] Dashboard frontend
-- [ ] CI workflow with GitHub Actions
+- [x] CI workflow with GitHub Actions
 - [ ] Deployment and API documentation
 
 ## Limitations
