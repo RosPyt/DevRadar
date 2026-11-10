@@ -4,45 +4,57 @@
 
 **An explainable GitHub portfolio analyzer built with Python and FastAPI.**
 
-DevRadar analyzes public GitHub profile metadata and turns it into practical, beginner-friendly recommendations. The goal is to help developers understand how to improve the presentation and discoverability of their projects.
+DevRadar analyzes public GitHub profile and repository metadata, turns it into practical recommendations, and keeps a local history of previous analyses.
 
-> **Project status:** MVP in development — version 0.1.0.
+> **Project status:** Functional MVP — version 1.0.0.
 
-## Current features
+## Features
 
 - Fetches public GitHub profile and repository data through the GitHub REST API.
 - Calculates a transparent portfolio score using repository descriptions, licenses, and topics.
-- Returns actionable recommendations.
-- Exposes a small REST API with FastAPI.
-- Includes unit tests for scoring and API endpoint tests.
-- Runs the test suite automatically on pushes and pull requests with GitHub Actions (Python 3.10, 3.11 and 3.12).
+- Returns actionable recommendations based on missing metadata.
+- Responsive dark dashboard served by FastAPI.
+- Saves analysis history in SQLite.
+- Interactive API documentation with Swagger UI.
+- Automated tests and a GitHub Actions CI workflow for Python 3.10, 3.11, and 3.12.
+- Docker configuration and a Render deployment blueprint.
 
-The score is a lightweight portfolio hygiene indicator. It is **not** a measure of a developer's skill or code quality.
+The score is a lightweight portfolio presentation checklist. It is **not** a measure of developer skill, code quality, or employability.
 
 ## Tech stack
 
 - Python 3.10+
-- FastAPI
-- HTTPX
-- Pydantic
-- Pytest
+- FastAPI and Pydantic
+- HTTPX (async HTTP requests)
+- SQLite (built-in Python database)
+- HTML, CSS and vanilla JavaScript
+- Pytest and GitHub Actions
 - GitHub REST API
 
 ## Project structure
 
 ```text
 DevRadar/
+├── .github/workflows/tests.yml
 ├── backend/
 │   └── app/
-│       ├── main.py
-│       └── services/
-│           ├── github_client.py
-│           └── scoring.py
+│       ├── static/
+│       │   ├── app.js
+│       │   ├── index.html
+│       │   └── styles.css
+│       ├── services/
+│       │   ├── database.py
+│       │   ├── github_client.py
+│       │   └── scoring.py
+│       └── main.py
 ├── tests/
+│   ├── test_api.py
+│   ├── test_database.py
 │   └── test_scoring.py
-├── .gitignore
-├── README.md
-└── requirements.txt
+├── Dockerfile
+├── render.yaml
+├── requirements.txt
+└── README.md
 ```
 
 ## Run locally
@@ -74,36 +86,35 @@ DevRadar/
    python -m pip install -r requirements.txt
    ```
 
-4. Start the API from the repository root:
+4. Start the application from the repository root:
 
    ```bash
    uvicorn backend.app.main:app --reload
    ```
 
-5. Open the interactive API documentation at http://127.0.0.1:8000/docs.
+5. Open:
+   - Dashboard: http://127.0.0.1:8000
+   - API documentation: http://127.0.0.1:8000/docs
+   - Health check: http://127.0.0.1:8000/health
+
+The SQLite database is created automatically as `devradar.db` in the project root. To store it elsewhere, set `DEVRADAR_DATABASE_PATH`.
 
 ## API endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/health` | Check API status |
-| GET | `/api/analyze/{username}` | Analyze a public GitHub profile |
+| GET | `/` | Dashboard |
+| GET | `/health` | API health check |
+| GET | `/api/analyze/{username}` | Analyze and save a public GitHub profile |
+| GET | `/api/history?limit=10` | Return recent analyses (1–50) |
 
-Example:
+Example analysis:
 
 ```text
 http://127.0.0.1:8000/api/analyze/torvalds
 ```
 
-## Run tests
-
-From the repository root:
-
-```bash
-python -m pytest
-```
-
-## Current scoring model
+## Scoring model
 
 | Signal | Weight |
 |---|---:|
@@ -111,27 +122,41 @@ python -m pytest
 | Repositories with a license | 35% |
 | Repositories with topics | 25% |
 
-The weights are intentionally visible and simple. Future versions may add README quality, test coverage, maintenance signals, and more detailed repository analysis.
+Each signal is calculated as the proportion of analyzed repositories that contain that metadata. The weights are intentionally visible and simple.
 
-## Roadmap
+## Tests
 
-- [x] Initial FastAPI backend
-- [x] GitHub public profile integration
-- [x] Explainable portfolio scoring
-- [x] Unit tests for scoring
-- [ ] Persistent analysis history with SQLite
-- [ ] Repository-level README and test detection
-- [ ] Dashboard frontend
-- [x] CI workflow with GitHub Actions
-- [ ] Deployment and API documentation
+Run the test suite:
 
-## Limitations
+```bash
+python -m pytest -q
+```
+
+GitHub Actions runs the same test suite automatically on every push and pull request for Python 3.10, 3.11, and 3.12.
+
+## Docker
+
+Build and run:
+
+```bash
+docker build -t devradar .
+docker run --rm -p 8000:8000 -e DEVRADAR_DATABASE_PATH=/tmp/devradar.db devradar
+```
+
+Then visit http://localhost:8000.
+
+## Deployment
+
+A Render Blueprint is included in `render.yaml`. You can import this repository in Render and deploy the web service. The free instance uses temporary local storage, so its SQLite history can be reset when the service restarts or redeploys. Use a persistent disk or managed database for durable production history.
+
+## Limitations and privacy
 
 - Only public GitHub profile and repository data is analyzed.
-- The first version checks up to 30 recently updated public repositories.
+- Up to 30 recently updated public repositories are checked in the first version.
 - GitHub API rate limits apply.
-- The score is a heuristic and should be interpreted as guidance, not an objective ranking.
+- Analysis history is stored locally by the running application; it is not shared between separate deployments.
+- The score is a heuristic for repository presentation, not an objective ranking.
 
 ## License
 
-No license has been selected yet. Until one is added, the repository's source code is not automatically granted an open-source license.
+No open-source license has been selected yet. Until a license is added, the source code is not automatically granted an open-source license.
