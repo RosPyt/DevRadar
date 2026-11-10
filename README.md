@@ -40,6 +40,7 @@ DevRadar/
 │   └── app/
 │       ├── static/
 │       │   ├── app.js
+│       │   ├── favicon.svg
 │       │   ├── index.html
 │       │   └── styles.css
 │       ├── services/
@@ -51,6 +52,7 @@ DevRadar/
 │   ├── test_api.py
 │   ├── test_database.py
 │   └── test_scoring.py
+├── .env.example
 ├── Dockerfile
 ├── render.yaml
 ├── requirements.txt
@@ -92,7 +94,9 @@ DevRadar/
    uvicorn backend.app.main:app --reload
    ```
 
-5. Open:
+5. (Optional) Copy `.env.example` to `.env` and adjust the database path if needed. The default works without any environment file.
+
+6. Open:
    - Dashboard: http://127.0.0.1:8000
    - API documentation: http://127.0.0.1:8000/docs
    - Health check: http://127.0.0.1:8000/health
