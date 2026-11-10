@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Analyze a public GitHub portfolio and get practical ways to improve it.">
+  <title>DevRadar — GitHub Portfolio Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="shell">
+    <nav class="topbar">
+      <a class="brand" href="/"><span class="brand-mark">DR</span><span>dev<span class="muted-brand">radar</span></span></a>
+      <div class="nav-right"><span class="status-dot"></span><span>GitHub API connected</span><a href="https://github.com/Spyrakoz1908/DevRadar" target="_blank" rel="noreferrer" class="github-link">View source ↗</a></div>
+    </nav>
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> DEVELOPER PORTFOLIO INTELLIGENCE</div>
+      <h1>Your GitHub.<br><span class="gradient-text">Under the radar no more.</span></h1>
+      <p class="hero-copy">Get a clear picture of how your public projects look to recruiters, collaborators and other developers.</p>
+      <form id="search-form" class="search-form"><span class="input-prefix">@</span><input id="username-input" type="text" placeholder="Enter a GitHub username" autocomplete="off" maxlength="39" aria-label="GitHub username" required><button id="analyze-button" type="submit"><span>Analyze profile</span><span class="button-arrow">↗</span></button></form>
+      <div class="form-hint">Public GitHub profiles only · No sign-in required</div><div id="error-message" class="error-message" role="alert" hidden></div>
+    </section>
+    <section id="results" class="results" hidden aria-live="polite">
+      <div class="section-heading"><div><div class="eyebrow">ANALYSIS REPORT</div><h2>Portfolio overview</h2></div><span id="report-date" class="report-date"></span></div>
+      <div class="profile-card"><div class="profile-main"><img id="avatar" class="avatar" alt="GitHub profile avatar"><div class="profile-copy"><div id="profile-name" class="profile-name"></div><a id="profile-username" class="profile-username" target="_blank" rel="noreferrer"></a></div></div><div class="profile-stats"><div><strong id="repo-count">0</strong><span>Public repos</span></div><div><strong id="follower-count">0</strong><span>Followers</span></div></div></div>
+      <div class="dashboard-grid">
+        <article class="score-card panel"><div class="panel-label">PORTFOLIO HEALTH SCORE <span class="info-dot" title="A metadata checklist, not a measure of coding ability.">i</span></div><div class="score-content"><div class="score-ring" id="score-ring"><div><strong id="score-value">0</strong><span>/ 100</span></div></div><div class="score-description"><span id="grade-pill" class="grade-pill">Getting started</span><h3 id="score-title">Room to grow</h3><p id="score-summary">Small improvements can make your projects easier to discover.</p></div></div><div class="score-footnote">Based on descriptions (40%), licenses (35%) and topics (25%).</div></article>
+        <article class="signals-card panel"><div class="panel-label">PORTFOLIO SIGNALS</div><div class="signal-row"><div class="signal-top"><span>Repository descriptions</span><strong id="description-count">0</strong></div><div class="meter"><span id="description-meter"></span></div></div><div class="signal-row"><div class="signal-top"><span>Open-source licenses</span><strong id="license-count">0</strong></div><div class="meter"><span id="license-meter"></span></div></div><div class="signal-row"><div class="signal-top"><span>GitHub topics</span><strong id="topics-count">0</strong></div><div class="meter"><span id="topics-meter"></span></div></div><p class="signal-note">Counts show how many of the analyzed repositories include each signal.</p></article>
+      </div>
+      <article class="recommendations panel"><div class="panel-label">YOUR NEXT MOVES</div><h3>Make your work easier to understand.</h3><div id="recommendation-list" class="recommendation-list"></div></article>
+    </section>
+    <section class="history-section"><div class="section-heading history-heading"><div><div class="eyebrow">RECENT ACTIVITY</div><h2>Analysis history</h2></div><button id="refresh-history" class="text-button" type="button">Refresh ↻</button></div><div id="history-list" class="history-list"><div class="empty-state">Your recent analyses will appear here.</div></div></section>
+    <footer><span>DEVRADAR <span class="footer-separator">/</span> BUILT FOR DEVELOPERS</span><span>Scores are guidance, not a judgement of skill.</span></footer>
+  </main>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
