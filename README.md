@@ -36,6 +36,8 @@ The score is a lightweight portfolio presentation checklist. It is **not** a mea
 ```text
 DevRadar/
 ├── .github/workflows/tests.yml
+├── docs/
+│   └── architecture.md
 ├── backend/
 │   └── app/
 │       ├── static/
@@ -53,6 +55,7 @@ DevRadar/
 │   ├── test_database.py
 │   └── test_scoring.py
 ├── .env.example
+├── CONTRIBUTING.md
 ├── Dockerfile
 ├── render.yaml
 ├── requirements.txt
@@ -137,6 +140,11 @@ python -m pytest -q
 ```
 
 GitHub Actions runs the same test suite automatically on every push and pull request for Python 3.10, 3.11, and 3.12.
+
+## Project documentation
+
+- [Architecture and request flow](docs/architecture.md)
+- [Contribution guide](CONTRIBUTING.md)
 
 ## Docker
 
