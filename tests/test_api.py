@@ -67,3 +67,27 @@ def test_analyze_endpoint_returns_503_when_github_is_unavailable(monkeypatch):
     response = client.get("/api/analyze/octocat")
 
     assert response.status_code == 503
+
+
+
+def test_dashboard_route_serves_html():
+    response = client.get("/")
+
+    assert response.status_code == 200
+    assert "DevRadar" in response.text
+    assert 'id="search-form"' in response.text
+
+
+def test_history_endpoint_returns_empty_list_when_no_analyses(monkeypatch, tmp_path):
+    monkeypatch.setenv("DEVRADAR_DATABASE_PATH", str(tmp_path / "history.db"))
+
+    response = client.get("/api/history")
+
+    assert response.status_code == 200
+    assert response.json() == []
+
+
+def test_history_endpoint_validates_limit():
+    response = client.get("/api/history?limit=100")
+
+    assert response.status_code == 422
